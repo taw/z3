@@ -492,7 +492,10 @@ module Z3
     end
 
     it "#reason_unknown" do
-      solver.assert a**a == a
+      # a**a == a used to be here, but z3 can now handle it
+      # all we need is any unknown satisfiability test
+      s = Z3.String("s")
+      solver.assert s.sub(Z3::Re.Range("a", "z"), "!") == "!"
       expect(solver.check).to eq(:unknown)
       expect(solver.reason_unknown).to include("incomplete")
     end
@@ -598,7 +601,10 @@ module Z3
     end
 
     it "unknown satisfiability" do
-      solver.assert a**a == a
+      # a**a == a used to be here, but z3 can now handle it
+      # all we need is any unknown satisfiability test
+      s = Z3.String("s")
+      solver.assert s.sub(Z3::Re.Range("a", "z"), "!") == "!"
       expect(solver.check).to eq(:unknown)
       expect{solver.satisfiable?}.to raise_error("Satisfiability unknown")
       expect{solver.unsatisfiable?}.to raise_error("Satisfiability unknown")
