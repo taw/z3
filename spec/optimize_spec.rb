@@ -51,7 +51,10 @@ module Z3
     end
 
     it "unknown satisfiability" do
-      optimize.assert a**a == a
+      # a**a == a used to be here, but z3 can now handle it
+      # all we need is any unknown satisfiability test
+      s = Z3.String("s")
+      optimize.assert s.sub(Z3::Re.Range("a", "z"), "!") == "!"
       expect(optimize.check).to eq(:unknown)
       expect{optimize.satisfiable?}.to raise_error("Satisfiability unknown")
       expect{optimize.unsatisfiable?}.to raise_error("Satisfiability unknown")
