@@ -511,8 +511,13 @@ module Z3
         solver.assert s == "abc"
         counted = s.inject(0) { |a, _c| a + 1 }
         expect(solver).to be_satisfiable
-        expect { solver.model[counted].value }.to raise_error(Z3::Exception)
-        expect { counted.simplify.value }.to raise_error(Z3::Exception)
+
+        if Z3.version_at_least?(5, 5) # issue fixed
+          expect(solver.model[counted].value).to eq(3)
+        else
+          expect { solver.model[counted].value }.to raise_error(Z3::Exception)
+          expect { counted.simplify.value }.to raise_error(Z3::Exception)
+        end
 
         # ...where a Seq(Int) folds down to a number
         seq = SeqSort.new(IntSort.new)
