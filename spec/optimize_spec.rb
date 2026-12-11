@@ -1,6 +1,5 @@
 # Optimize and Model specs are codependent, so half of functionality of each is tested in other class's tests
 
-# Disabled as it crashes on Z3 4.8.13
 module Z3
   describe Optimize do
     let(:optimize) { Optimize.new }
