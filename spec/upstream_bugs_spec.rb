@@ -293,6 +293,7 @@ module Z3
     #
     # Correct: reject the duplicate, or report the number of distinct constructors.
     it "Z3_mk_enumeration_sort miscounts constructors when two values share a name" do
+      skip "Fixed in Z3 5.5" if Z3.version_at_least?(5, 5)
       _ctx = LowLevel._ctx_pointer
       _names = FFI::MemoryPointer.new(:pointer, 2)
       _names.write_array_of_pointer([LowLevel.mk_string_symbol("a"), LowLevel.mk_string_symbol("a")])
@@ -487,6 +488,7 @@ module Z3
     #
     # Correct: unsat, on every one of the three below.
     it "set.size is unsound - a two element set is allowed to have one element" do
+      skip "Fixed in Z3 5.5" if Z3.version_at_least?(5, 5)
       skip "Finite sets were added in Z3 5.0" unless Z3.version_at_least?(5, 0)
       skip "Z3 5.1 crashes on these queries rather than answering them" unless Z3.version_at_least?(5, 4)
       sort = FiniteSetSort.new(IntSort.new)
@@ -532,6 +534,7 @@ module Z3
     #
     # Correct: an answer, even the unsound one 5.0 gives, rather than a dead process.
     it "set.size crashes the process for a set with known elements" do
+      skip "Fixed in Z3 5.5" if Z3.version_at_least?(5, 5)
       skip "Finite sets were added in Z3 5.0" unless Z3.version_at_least?(5, 0)
       expect(dies_on_a_signal?(<<~RUBY)).to be true
         sort = Z3::FiniteSetSort.new(Z3::IntSort.new)
