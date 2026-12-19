@@ -22,6 +22,7 @@ require_relative "z3/model"
 require_relative "z3/exception"
 require_relative "z3/func_decl"
 require_relative "z3/seq_function"
+require_relative "z3/rcf"
 
 # Sorts
 require_relative "z3/sort/sort"
