@@ -12,6 +12,7 @@ code using most of this.
 * [Expressions](#expressions)
 * [Booleans](#booleans)
 * [Integers and Reals](#integers-and-reals)
+* [Real closed field numerals](#real-closed-field-numerals)
 * [Bitvectors](#bitvectors)
 * [Floats and rounding modes](#floats-and-rounding-modes)
 * [Strings and Chars](#strings-and-chars)
@@ -256,6 +257,76 @@ r.floor   r.integer?
 
 A Real literal comes from an Integer, a Rational or a finite Float -
 `RealSort.new.from_const(Rational(1, 3))`.
+
+## Real closed field numerals
+
+`Z3::RCF` is Z3's exact arithmetic for *real closed field numerals*. It is a
+standalone numeric type, not a `Real` expression: arithmetic and comparisons are
+performed immediately and comparisons return Ruby booleans. Use it for exact
+calculations with rational and algebraic numbers, rather than to add constraints to a
+`Solver`.
+
+Create a rational numeral with `RCF.coerce`; it accepts an `Integer`, `Rational`,
+finite `Float`, or another RCF numeral. Floats are converted through their decimal
+representation, so `0.1` becomes exactly `1/10`, not the binary floating-point value.
+The usual arithmetic and comparisons work with the same inputs and return an RCF
+numeral or a Ruby boolean respectively:
+
+```ruby
+include Z3
+
+half = RCF.coerce(Rational(1, 2))
+half + 2                 # RCF<5/2>
+2 / half                 # RCF<4>
+half.inverse             # RCF<2>
+half ** 3                # RCF<1/8>; the exponent must be a non-negative Integer
+half < 1                 # true
+half.numerator_denominator # [RCF<1>, RCF<2>]
+```
+
+`RCF.roots(a0, a1, ..., an)` returns the real roots, in increasing order, of the
+polynomial `a0 + a1*x + ... + an*x**n`. Its coefficients accept the same values as
+`RCF.coerce`; a non-zero constant polynomial has no roots.
+
+```ruby
+roots = RCF.roots(-2, 0, 1) # roots of x**2 - 2
+roots.map { |root| root.to_decimal(10) } # decimal approximations
+roots.last ** 2 == 2        # true
+```
+
+The two named transcendentals and fresh infinitesimals are also available. Each call
+to `RCF.infinitesimal` makes a positive infinitesimal smaller than every one made
+before it; calculations derived from one retain its name.
+
+```ruby
+RCF.E
+RCF.PI
+eps = RCF.infinitesimal
+eps > 0                     # true
+eps.infinitesimal_name      # Z3-generated name
+RCF.E.transcendental_name   # "e"
+```
+
+Inspect a numeral with `#to_s` (or `#inspect`); `to_s(compact: false)` asks Z3 for a
+less compact rendering, and `to_s(html: true)` uses HTML entities. `#to_decimal(digits)`
+produces Z3's decimal rendering. Predicates `#rational?`, `#algebraic?`,
+`#transcendental?`, and `#infinitesimal?` identify the kind of numeral.
+
+Algebraic numerals returned by `RCF.roots` expose their defining representation:
+
+```ruby
+root = RCF.roots(-2, 0, 1).last
+root.coefficients  # [-2, 0, 1], as RCF numerals, in ascending order
+root.interval      # { lower:, lower_open:, upper:, upper_open: }
+root.sign_conditions # [{ coefficients:, sign: }, ...]
+```
+
+`#interval` returns `nil` when Z3 has no isolating interval; an unbounded endpoint
+is `nil`. `#sign_conditions` contains the sign (`-1`, `0`, or `1`) and its associated
+coefficient list. `#coefficients`, `#interval`, and `#sign_conditions` require an
+algebraic numeral. `#transcendental_name` and `#infinitesimal_name` similarly require
+their corresponding kind. `#extension_index` identifies a non-rational extension,
+or returns `nil` for a rational numeral.
 
 ## Bitvectors
 
