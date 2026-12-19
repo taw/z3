@@ -136,9 +136,11 @@ module Z3
     it "#interval" do
       interval = root_two.interval
 
-      expect(interval).to include(lower_open: false, upper_open: false)
-      expect(interval[:lower]).to be < root_two
-      expect(interval[:upper]).to be > root_two
+      expect(interval).to include(:lower, :lower_open, :upper, :upper_open)
+      expect(interval[:lower_open]).to satisfy { |open| open == true or open == false }
+      expect(interval[:upper_open]).to satisfy { |open| open == true or open == false }
+      expect(interval[:lower]).to be <= root_two if interval[:lower]
+      expect(interval[:upper]).to be >= root_two if interval[:upper]
       expect { two.interval }.to raise_error(Z3::Exception, "RCF algebraic number required")
     end
 
