@@ -133,6 +133,12 @@ module Z3
       expect { two.sign_conditions }.to raise_error(Z3::Exception, "RCF algebraic number required")
     end
 
+    it "#extension_index" do
+      expect(RCF.E.extension_index).to eq(0)
+      expect(RCF.PI.extension_index).to eq(1)
+      expect(two.extension_index).to be nil
+    end
+
     it "infinitesimal?" do
       expect(two.infinitesimal?).to be false
       expect(root_two.infinitesimal?).to be false

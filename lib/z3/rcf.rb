@@ -82,6 +82,12 @@ module Z3
       end
     end
 
+    def extension_index
+      index = Z3::LowLevel.rcf_extension_index(self)
+      return nil if index == (1 << (FFI.type_size(:uint) * 8)) - 1
+      index
+    end
+
     def infinitesimal?
       Z3::LowLevel.rcf_is_infinitesimal(self)
     end
