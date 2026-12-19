@@ -63,6 +63,13 @@ module Z3
       Z3::LowLevel.rcf_is_algebraic(self)
     end
 
+    def coefficients
+      raise Z3::Exception, "RCF algebraic number required" unless algebraic?
+      Z3::LowLevel.rcf_num_coefficients(self).times.map do |index|
+        RCF.new(Z3::LowLevel.rcf_coefficient(self, index))
+      end
+    end
+
     def infinitesimal?
       Z3::LowLevel.rcf_is_infinitesimal(self)
     end

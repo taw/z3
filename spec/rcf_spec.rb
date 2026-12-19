@@ -115,6 +115,11 @@ module Z3
       expect(RCF.E.algebraic?).to be false
     end
 
+    it "#coefficients" do
+      expect(root_two.coefficients).to eq([RCF.coerce(-2), RCF.coerce(0), RCF.coerce(1)])
+      expect { two.coefficients }.to raise_error(Z3::Exception, "RCF algebraic number required")
+    end
+
     it "infinitesimal?" do
       expect(two.infinitesimal?).to be false
       expect(root_two.infinitesimal?).to be false
