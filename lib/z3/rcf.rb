@@ -130,6 +130,10 @@ module Z3
       Z3::LowLevel.rcf_num_to_decimal_string(self, digits)
     end
 
+    def to_s(compact: true, html: false)
+      Z3::LowLevel.rcf_num_to_string(self, compact, html)
+    end
+
     def numerator_denominator
       Z3::LowLevel.rcf_get_numerator_denominator(self).map { |number| RCF.new(number) }
     end

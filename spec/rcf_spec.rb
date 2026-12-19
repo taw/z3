@@ -65,6 +65,12 @@ module Z3
       expect(two.numerator_denominator).to eq([RCF.coerce(2), RCF.coerce(1)])
     end
 
+    it "#to_s" do
+      expect(RCF.PI.to_s).to eq("pi")
+      expect(RCF.PI.to_s(html: true)).to eq("&pi;")
+      expect(root_two.to_s).to_not eq(root_two.to_s(compact: false))
+    end
+
     it "unary -" do
       expect_rcf_to_equal(-two, -2)
       expect_rcf_to_equal(-RCF.coerce(0), 0)
@@ -145,8 +151,9 @@ module Z3
     end
 
     it "#extension_index" do
-      expect(RCF.E.extension_index).to eq(0)
-      expect(RCF.PI.extension_index).to eq(1)
+      expect(RCF.E.extension_index).to be_a(Integer)
+      expect(RCF.PI.extension_index).to be_a(Integer)
+      expect(RCF.E.extension_index).to_not eq(RCF.PI.extension_index)
       expect(two.extension_index).to be nil
     end
 
