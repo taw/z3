@@ -264,6 +264,8 @@ module Z3
     attach_function :Z3_mk_char_sort, [:ctx_pointer], :sort_pointer
     attach_function :Z3_mk_char_to_bv, [:ctx_pointer, :ast_pointer], :ast_pointer
     attach_function :Z3_mk_char_to_int, [:ctx_pointer, :ast_pointer], :ast_pointer
+    attach_function :Z3_mk_complex, [:ctx_pointer, :ast_pointer, :ast_pointer], :ast_pointer
+    attach_function :Z3_mk_complex_sort, [:ctx_pointer], :sort_pointer
     attach_function :Z3_mk_concat, [:ctx_pointer, :ast_pointer, :ast_pointer], :ast_pointer
     attach_function :Z3_mk_config, [], :config_pointer
     attach_function :Z3_mk_const, [:ctx_pointer, :symbol_pointer, :sort_pointer], :ast_pointer
@@ -348,6 +350,7 @@ module Z3
     attach_function :Z3_mk_goal, [:ctx_pointer, :bool, :bool, :bool], :goal_pointer
     attach_function :Z3_mk_gt, [:ctx_pointer, :ast_pointer, :ast_pointer], :ast_pointer
     attach_function :Z3_mk_iff, [:ctx_pointer, :ast_pointer, :ast_pointer], :ast_pointer
+    attach_function :Z3_mk_imag_part, [:ctx_pointer, :ast_pointer], :ast_pointer
     attach_function :Z3_mk_implies, [:ctx_pointer, :ast_pointer, :ast_pointer], :ast_pointer
     attach_function :Z3_mk_int2bv, [:ctx_pointer, :uint, :ast_pointer], :ast_pointer
     attach_function :Z3_mk_int2real, [:ctx_pointer, :ast_pointer], :ast_pointer
@@ -383,6 +386,7 @@ module Z3
     attach_function :Z3_mk_re_sort, [:ctx_pointer, :sort_pointer], :sort_pointer
     attach_function :Z3_mk_re_star, [:ctx_pointer, :ast_pointer], :ast_pointer
     attach_function :Z3_mk_real2int, [:ctx_pointer, :ast_pointer], :ast_pointer
+    attach_function :Z3_mk_real_part, [:ctx_pointer, :ast_pointer], :ast_pointer
     attach_function :Z3_mk_real_sort, [:ctx_pointer], :sort_pointer
     attach_function :Z3_mk_rem, [:ctx_pointer, :ast_pointer, :ast_pointer], :ast_pointer
     attach_function :Z3_mk_repeat, [:ctx_pointer, :uint, :ast_pointer], :ast_pointer

@@ -1057,6 +1057,14 @@ module Z3
         VeryLowLevel.Z3_mk_char_to_int(_ctx_pointer, ast._ast)
       end
 
+      def mk_complex(ast1, ast2) #=> :ast_pointer
+        VeryLowLevel.Z3_mk_complex(_ctx_pointer, ast1._ast, ast2._ast)
+      end
+
+      def mk_complex_sort #=> :sort_pointer
+        VeryLowLevel.Z3_mk_complex_sort(_ctx_pointer)
+      end
+
       def mk_concat(ast1, ast2) #=> :ast_pointer
         VeryLowLevel.Z3_mk_concat(_ctx_pointer, ast1._ast, ast2._ast)
       end
@@ -1393,6 +1401,10 @@ module Z3
         VeryLowLevel.Z3_mk_iff(_ctx_pointer, ast1._ast, ast2._ast)
       end
 
+      def mk_imag_part(ast) #=> :ast_pointer
+        VeryLowLevel.Z3_mk_imag_part(_ctx_pointer, ast._ast)
+      end
+
       def mk_implies(ast1, ast2) #=> :ast_pointer
         VeryLowLevel.Z3_mk_implies(_ctx_pointer, ast1._ast, ast2._ast)
       end
@@ -1531,6 +1543,10 @@ module Z3
 
       def mk_real2int(ast) #=> :ast_pointer
         VeryLowLevel.Z3_mk_real2int(_ctx_pointer, ast._ast)
+      end
+
+      def mk_real_part(ast) #=> :ast_pointer
+        VeryLowLevel.Z3_mk_real_part(_ctx_pointer, ast._ast)
       end
 
       def mk_real_sort #=> :sort_pointer
