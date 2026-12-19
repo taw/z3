@@ -8,6 +8,20 @@ module Z3
     let(:three) { RCF.coerce(3) }
     let(:root_two) { RCF.roots(-2, 0, 1).last }
 
+    describe ".coerce" do
+      it "accepts finite Float values as decimal rationals" do
+        expect_rcf_to_equal(RCF.coerce(0.1), Rational(1, 10))
+        expect_rcf_to_equal(RCF.coerce(2.5), Rational(5, 2))
+        expect_rcf_to_equal(RCF.coerce(1.0e-20), Rational(1, 10**20))
+      end
+
+      it "rejects non-finite Float values" do
+        expect { RCF.coerce(Float::NAN) }.to raise_error(Z3::Exception, "Can't convert non-finite Float into RCF")
+        expect { RCF.coerce(Float::INFINITY) }.to raise_error(Z3::Exception, "Can't convert non-finite Float into RCF")
+        expect { RCF.coerce(-Float::INFINITY) }.to raise_error(Z3::Exception, "Can't convert non-finite Float into RCF")
+      end
+    end
+
     it "+" do
       expect_rcf_to_equal(two + three, 5)
       expect_rcf_to_equal(two + Rational(1, 3), Rational(7, 3))

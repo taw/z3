@@ -94,6 +94,9 @@ module Z3
           number
         when Integer, Rational
           RCF.new(Z3::LowLevel::rcf_mk_rational(number.to_s))
+        when Float
+          raise Z3::Exception, "Can't convert non-finite Float into RCF" unless number.finite?
+          RCF.new(Z3::LowLevel::rcf_mk_rational(number.to_s))
         else
           raise Z3::Exception, "Can't convert expression #{number} into RCF"
         end

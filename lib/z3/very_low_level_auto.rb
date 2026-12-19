@@ -543,7 +543,6 @@ module Z3
     attach_function :Z3_rcf_mk_infinitesimal, [:ctx_pointer], :rcf_num_pointer
     attach_function :Z3_rcf_mk_pi, [:ctx_pointer], :rcf_num_pointer
     attach_function :Z3_rcf_mk_rational, [:ctx_pointer, :string], :rcf_num_pointer
-    attach_function :Z3_rcf_mk_small_int, [:ctx_pointer, :int], :rcf_num_pointer
     attach_function :Z3_rcf_mul, [:ctx_pointer, :rcf_num_pointer, :rcf_num_pointer], :rcf_num_pointer
     attach_function :Z3_rcf_neg, [:ctx_pointer, :rcf_num_pointer], :rcf_num_pointer
     attach_function :Z3_rcf_neq, [:ctx_pointer, :rcf_num_pointer, :rcf_num_pointer], :bool

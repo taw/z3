@@ -147,6 +147,10 @@ class GenerateAPI
         "mk_unsigned_int",
         "mk_unsigned_int64",
 
+        # RCF rational construction from a String takes arbitrary Ruby Integers
+        # without the C `int` range check, so the small-int shortcut is not useful.
+        "rcf_mk_small_int",
+
         # And the readers to match. `get_numeral_string` answers for every width with no
         # overflow flag to check, and Ruby Integers are arbitrary precision. (These have
         # out parameters, so `Definition` can't express them either - they're here so the

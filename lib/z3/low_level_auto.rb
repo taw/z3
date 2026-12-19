@@ -2173,10 +2173,6 @@ module Z3
         VeryLowLevel.Z3_rcf_mk_rational(_ctx_pointer, str)
       end
 
-      def rcf_mk_small_int(num) #=> :rcf_num_pointer
-        VeryLowLevel.Z3_rcf_mk_small_int(_ctx_pointer, num)
-      end
-
       def rcf_mul(num1, num2) #=> :rcf_num_pointer
         VeryLowLevel.Z3_rcf_mul(_ctx_pointer, num1._rcf_num, num2._rcf_num)
       end
