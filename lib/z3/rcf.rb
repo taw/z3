@@ -70,6 +70,18 @@ module Z3
       end
     end
 
+    def sign_conditions
+      raise Z3::Exception, "RCF algebraic number required" unless algebraic?
+      Z3::LowLevel.rcf_num_sign_conditions(self).times.map do |index|
+        {
+          coefficients: Z3::LowLevel.rcf_num_sign_condition_coefficients(self, index).times.map do |coefficient_index|
+            RCF.new(Z3::LowLevel.rcf_sign_condition_coefficient(self, index, coefficient_index))
+          end,
+          sign: Z3::LowLevel.rcf_sign_condition_sign(self, index),
+        }
+      end
+    end
+
     def infinitesimal?
       Z3::LowLevel.rcf_is_infinitesimal(self)
     end

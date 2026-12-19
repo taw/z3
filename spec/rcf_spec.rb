@@ -120,6 +120,19 @@ module Z3
       expect { two.coefficients }.to raise_error(Z3::Exception, "RCF algebraic number required")
     end
 
+    it "#sign_conditions" do
+      infinitesimal = RCF.infinitesimal
+      conditions = RCF.roots(RCF.E, RCF.PI, infinitesimal).flat_map(&:sign_conditions)
+
+      expect(conditions.map { |condition| condition[:coefficients].first }).to all(eq(RCF.PI))
+      condition_infinitesimals = conditions.map { |condition| condition[:coefficients].last }
+      expect(condition_infinitesimals).to all(be_infinitesimal)
+      expect(condition_infinitesimals.map(&:infinitesimal_name)).to all(eq(infinitesimal.infinitesimal_name))
+      expect(condition_infinitesimals).to all(satisfy { |condition_infinitesimal| condition_infinitesimal != infinitesimal })
+      expect(conditions.map { |condition| condition[:sign] }).to contain_exactly(-1, 1)
+      expect { two.sign_conditions }.to raise_error(Z3::Exception, "RCF algebraic number required")
+    end
+
     it "infinitesimal?" do
       expect(two.infinitesimal?).to be false
       expect(root_two.infinitesimal?).to be false
