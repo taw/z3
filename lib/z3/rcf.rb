@@ -83,6 +83,10 @@ module Z3
       Z3::LowLevel.rcf_num_to_decimal_string(self, digits)
     end
 
+    def numerator_denominator
+      Z3::LowLevel.rcf_get_numerator_denominator(self).map { |number| RCF.new(number) }
+    end
+
     class << self
       def coerce(number)
         case number

@@ -45,6 +45,12 @@ module Z3
       expect { two ** three }.to raise_error(Z3::Exception, "Nonnegative Integer required")
     end
 
+    it "#numerator_denominator" do
+      expect(RCF.coerce(Rational(2, 3)).numerator_denominator).to eq([RCF.coerce(2), RCF.coerce(3)])
+      expect(RCF.coerce(Rational(-2, 3)).numerator_denominator).to eq([RCF.coerce(-2), RCF.coerce(3)])
+      expect(two.numerator_denominator).to eq([RCF.coerce(2), RCF.coerce(1)])
+    end
+
     it "unary -" do
       expect_rcf_to_equal(-two, -2)
       expect_rcf_to_equal(-RCF.coerce(0), 0)

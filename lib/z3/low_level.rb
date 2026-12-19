@@ -73,6 +73,13 @@ module Z3
         _roots.read_array_of_pointer(count)
       end
 
+      def rcf_get_numerator_denominator(num)
+        _numerator = FFI::MemoryPointer.new(:pointer)
+        _denominator = FFI::MemoryPointer.new(:pointer)
+        Z3::VeryLowLevel.Z3_rcf_get_numerator_denominator(_ctx_pointer, num._rcf_num, _numerator, _denominator)
+        [_numerator.read_pointer, _denominator.read_pointer]
+      end
+
       # Takes a raw sort pointer, as Sort.from_pointer needs it before there's any Sort object
       def get_finite_domain_sort_size(_sort)
         size_ptr = FFI::MemoryPointer.new(:uint64)
