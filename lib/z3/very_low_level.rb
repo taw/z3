@@ -93,5 +93,7 @@ module Z3
     attach_function :Z3_mk_forall_const, [:ctx_pointer, :uint, :uint, :pointer, :uint, :pointer, :ast_pointer], :ast_pointer
     attach_function :Z3_mk_exists_const, [:ctx_pointer, :uint, :uint, :pointer, :uint, :pointer, :ast_pointer], :ast_pointer
     attach_function :Z3_mk_lambda_const, [:ctx_pointer, :uint, :pointer, :ast_pointer], :ast_pointer
+    # Takes coefficient and output-root arrays; gen_api cannot express an in/out array pair.
+    attach_function :Z3_rcf_mk_roots, [:ctx_pointer, :uint, :pointer, :pointer], :uint
   end
 end

@@ -6,6 +6,7 @@ module Z3
 
     let(:two) { RCF.coerce(2) }
     let(:three) { RCF.coerce(3) }
+    let(:root_two) { RCF.roots(-2, 0, 1).last }
 
     it "+" do
       expect_rcf_to_equal(two + three, 5)
@@ -29,6 +30,19 @@ module Z3
       expect_rcf_to_equal(two / three, Rational(2, 3))
       expect_rcf_to_equal(two / Rational(1, 3), 6)
       expect_rcf_to_equal(2 / three, Rational(2, 3))
+    end
+
+    it "#inverse" do
+      expect_rcf_to_equal(two.inverse, Rational(1, 2))
+      expect_rcf_to_equal(RCF.coerce(Rational(2, 3)).inverse, Rational(3, 2))
+    end
+
+    it "**" do
+      expect_rcf_to_equal(two ** 0, 1)
+      expect_rcf_to_equal(two ** 3, 8)
+      expect { two ** -1 }.to raise_error(Z3::Exception, "Nonnegative Integer required")
+      expect { two ** Rational(1, 2) }.to raise_error(Z3::Exception, "Nonnegative Integer required")
+      expect { two ** three }.to raise_error(Z3::Exception, "Nonnegative Integer required")
     end
 
     it "unary -" do
@@ -76,18 +90,21 @@ module Z3
     end
 
     it "algebraic?" do
+      expect(root_two.algebraic?).to be true
       expect(two.algebraic?).to be false
       expect(RCF.E.algebraic?).to be false
     end
 
     it "infinitesimal?" do
       expect(two.infinitesimal?).to be false
+      expect(root_two.infinitesimal?).to be false
       expect(RCF.E.infinitesimal?).to be false
     end
 
     it "rational?" do
       expect(two.rational?).to be true
       expect(RCF.coerce(Rational(1, 3)).rational?).to be true
+      expect(root_two.rational?).to be false
       expect(RCF.E.rational?).to be false
     end
 
@@ -95,6 +112,28 @@ module Z3
       expect(RCF.E.transcendental?).to be true
       expect(RCF.PI.transcendental?).to be true
       expect(two.transcendental?).to be false
+      expect(root_two.transcendental?).to be false
+    end
+
+    describe ".roots" do
+      it "returns the real roots of a polynomial with coefficients in ascending order" do
+        roots = RCF.roots(-2, 0, 1)
+
+        expect(roots).to all(be_a(RCF))
+        expect(roots.size).to eq(2)
+        expect(roots).to all(be_algebraic)
+        expect(roots).to all(satisfy { |root| root ** 2 == 2 })
+        expect(roots.first).to be < roots.last
+      end
+
+      it "returns no roots for a non-zero constant polynomial" do
+        expect(RCF.roots(1)).to eq([])
+      end
+
+      it "rejects an empty or zero polynomial" do
+        expect { RCF.roots }.to raise_error(Z3::Exception, "At least one coefficient required")
+        expect { RCF.roots(0, 0) }.to raise_error(Z3::Exception, "Zero polynomial has no roots")
+      end
     end
   end
 end

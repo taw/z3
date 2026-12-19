@@ -63,6 +63,16 @@ module Z3
         end
       end
 
+      # The C API takes coefficients and writes up to the same number of real roots.
+      # It returns how many entries of the output array it initialized.
+      def rcf_mk_roots(coefficients)
+        _coefficients = FFI::MemoryPointer.new(:pointer, coefficients.size)
+        _coefficients.write_array_of_pointer(coefficients.map(&:_rcf_num))
+        _roots = FFI::MemoryPointer.new(:pointer, coefficients.size)
+        count = Z3::VeryLowLevel.Z3_rcf_mk_roots(_ctx_pointer, coefficients.size, _coefficients, _roots)
+        _roots.read_array_of_pointer(count)
+      end
+
       # Takes a raw sort pointer, as Sort.from_pointer needs it before there's any Sort object
       def get_finite_domain_sort_size(_sort)
         size_ptr = FFI::MemoryPointer.new(:uint64)

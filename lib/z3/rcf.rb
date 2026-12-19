@@ -22,6 +22,15 @@ module Z3
       RCF.new(Z3::LowLevel.rcf_div(self, RCF.coerce(other)))
     end
 
+    def inverse
+      RCF.new(Z3::LowLevel.rcf_inv(self))
+    end
+
+    def **(exponent)
+      raise Z3::Exception, "Nonnegative Integer required" unless exponent.is_a?(Integer) and exponent >= 0
+      RCF.new(Z3::LowLevel.rcf_power(self, exponent))
+    end
+
     def -@
       RCF.new(Z3::LowLevel.rcf_neg(self))
     end
@@ -92,6 +101,15 @@ module Z3
 
       def PI
         RCF.new(Z3::LowLevel.rcf_mk_pi)
+      end
+
+      # Coefficients are in ascending order: roots(a0, a1, ..., an) finds the
+      # real roots of a0 + a1*x + ... + an*x**n.
+      def roots(*coefficients)
+        raise Z3::Exception, "At least one coefficient required" if coefficients.empty?
+        coefficients = coefficients.map { |coefficient| coerce(coefficient) }
+        raise Z3::Exception, "Zero polynomial has no roots" if coefficients.all? { |coefficient| coefficient == 0 }
+        Z3::LowLevel.rcf_mk_roots(coefficients).map { |root| RCF.new(root) }
       end
     end
   end
