@@ -67,12 +67,22 @@ module Z3
       Z3::LowLevel.rcf_is_infinitesimal(self)
     end
 
+    def infinitesimal_name
+      raise Z3::Exception, "RCF infinitesimal required" unless infinitesimal?
+      Z3::LowLevel.symbol_value(Z3::LowLevel.rcf_infinitesimal_name(self))
+    end
+
     def rational?
       Z3::LowLevel.rcf_is_rational(self)
     end
 
     def transcendental?
       Z3::LowLevel.rcf_is_transcendental(self)
+    end
+
+    def transcendental_name
+      raise Z3::Exception, "RCF transcendental required" unless transcendental?
+      Z3::LowLevel.symbol_value(Z3::LowLevel.rcf_transcendental_name(self))
     end
 
     def coerce(other)
@@ -108,6 +118,10 @@ module Z3
 
       def PI
         RCF.new(Z3::LowLevel.rcf_mk_pi)
+      end
+
+      def infinitesimal
+        RCF.new(Z3::LowLevel.rcf_mk_infinitesimal)
       end
 
       # Coefficients are in ascending order: roots(a0, a1, ..., an) finds the

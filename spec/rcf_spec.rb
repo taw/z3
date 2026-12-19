@@ -121,6 +121,31 @@ module Z3
       expect(RCF.E.infinitesimal?).to be false
     end
 
+    describe ".infinitesimal" do
+      it "creates a new, successively smaller infinitesimal" do
+        first = RCF.infinitesimal
+        second = RCF.infinitesimal
+        third = RCF.infinitesimal
+
+        expect([first, second, third]).to all(be_infinitesimal)
+        expect(first).to be > second
+        expect(second).to be > third
+        expect(third).to be > 0
+      end
+
+      it "reuses an infinitesimal's name for values derived from it" do
+        infinitesimal = RCF.infinitesimal
+        twice = infinitesimal * 2
+
+        expect(twice.infinitesimal_name).to eq(infinitesimal.infinitesimal_name)
+        expect(twice).to_not eq(infinitesimal)
+      end
+    end
+
+    it "#infinitesimal_name rejects non-infinitesimals" do
+      expect { two.infinitesimal_name }.to raise_error(Z3::Exception, "RCF infinitesimal required")
+    end
+
     it "rational?" do
       expect(two.rational?).to be true
       expect(RCF.coerce(Rational(1, 3)).rational?).to be true
@@ -133,6 +158,12 @@ module Z3
       expect(RCF.PI.transcendental?).to be true
       expect(two.transcendental?).to be false
       expect(root_two.transcendental?).to be false
+    end
+
+    it "#transcendental_name" do
+      expect(RCF.E.transcendental_name).to eq("e")
+      expect(RCF.PI.transcendental_name).to eq("pi")
+      expect { two.transcendental_name }.to raise_error(Z3::Exception, "RCF transcendental required")
     end
 
     describe ".roots" do
