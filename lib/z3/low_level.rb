@@ -102,6 +102,12 @@ module Z3
         }
       end
 
+      # RCF numerals have their own lifetime rather than Z3's ordinary refcounting.
+      # This takes a raw pointer so an ObjectSpace finalizer need not retain its wrapper.
+      def rcf_del_pointer(pointer)
+        Z3::VeryLowLevel.Z3_rcf_del(_ctx_pointer, pointer)
+      end
+
       # Takes a raw sort pointer, as Sort.from_pointer needs it before there's any Sort object
       def get_finite_domain_sort_size(_sort)
         size_ptr = FFI::MemoryPointer.new(:uint64)

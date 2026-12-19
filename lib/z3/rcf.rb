@@ -4,6 +4,7 @@ module Z3
 
     def initialize(_rcf_num)
       @_rcf_num = _rcf_num
+      ObjectSpace.define_finalizer(self, RCF.finalizer(_rcf_num))
     end
 
     def +(other)
@@ -143,6 +144,11 @@ module Z3
     end
 
     class << self
+      # Must not close over the wrapper, or it would keep the RCF numeral alive forever.
+      def finalizer(_rcf_num)
+        proc { Z3::LowLevel.rcf_del_pointer(_rcf_num) }
+      end
+
       def coerce(number)
         case number
         when RCF

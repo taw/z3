@@ -1,3 +1,5 @@
+require "weakref"
+
 module Z3
   describe RCF do
     def expect_rcf_to_equal(actual, expected)
@@ -20,6 +22,19 @@ module Z3
         expect { RCF.coerce(Float::INFINITY) }.to raise_error(Z3::Exception, "Can't convert non-finite Float into RCF")
         expect { RCF.coerce(-Float::INFINITY) }.to raise_error(Z3::Exception, "Can't convert non-finite Float into RCF")
       end
+    end
+
+    it "releases its native numeral when collected" do
+      released = []
+      pointer = FFI::Pointer.new(0x1234)
+      allow(LowLevel).to receive(:rcf_del_pointer) { |actual| released << actual }
+      reference = nil
+      Thread.new { reference = WeakRef.new(RCF.new(pointer)) }.join
+
+      5.times { GC.start(full_mark: true, immediate_sweep: true) }
+
+      expect(reference.weakref_alive?).to be_falsey
+      expect(released).to include(pointer)
     end
 
     it "+" do
