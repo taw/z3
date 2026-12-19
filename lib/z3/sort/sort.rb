@@ -177,6 +177,8 @@ module Z3
         CharSort.new
       when 14
         TypeVariableSort.new(name_from_pointer(_sort))
+      when 16
+        ComplexSort.new
       else
         raise Z3::Exception, "Unknown sort kind #{kind}"
       end

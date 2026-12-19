@@ -12,6 +12,7 @@ code using most of this.
 * [Expressions](#expressions)
 * [Booleans](#booleans)
 * [Integers and Reals](#integers-and-reals)
+* [Complex numbers](#complex-numbers)
 * [Real closed field numerals](#real-closed-field-numerals)
 * [Bitvectors](#bitvectors)
 * [Floats and rounding modes](#floats-and-rounding-modes)
@@ -111,6 +112,7 @@ pass around and compare:
 Z3::IntSort.new          # Int
 Z3::BoolSort.new         # Bool
 Z3::RealSort.new         # Real
+Z3::ComplexSort.new      # Complex (Z3 5.5+)
 Z3::BitvecSort.new(8)    # Bitvec(8)
 Z3::StringSort.new       # String
 Z3::FloatSort.new(:double)
@@ -129,8 +131,8 @@ sort.from_const(3)       # a literal from a Ruby value
 sort.cast(3)             # a literal or a variable, whichever it already is
 ```
 
-`Z3.Int`, `Z3.Real`, `Z3.Bool`, `Z3.String` and `Z3.Bitvec(name, width)` are shorthand
-for `sort.var(name)` on the five sorts you want most often. `Z3.Const(value)` goes the
+`Z3.Int`, `Z3.Real`, `Z3.Complex`, `Z3.Bool`, `Z3.String` and `Z3.Bitvec(name, width)` are shorthand
+for `sort.var(name)` on common sorts. `Z3.Const(value)` goes the
 other way and picks the sort from the Ruby value - `Z3.Const(42)` is an Int, `Z3.Const("hi")`
 a String, `Z3.Const(true)` a Bool.
 
@@ -257,6 +259,22 @@ r.floor   r.integer?
 
 A Real literal comes from an Integer, a Rational or a finite Float -
 `RealSort.new.from_const(Rational(1, 3))`.
+
+## Complex numbers
+
+Z3 5.5 adds exact Complex numbers, represented as pairs of Reals. `ComplexSort` accepts
+Ruby `Complex` values, and arithmetic embeds Int and Real values into Complex values:
+
+```ruby
+z = Z3.Complex("z")
+z + Complex(Rational(1, 2), -3)
+z * 2
+z.real   z.imag          # Real expressions
+```
+
+Complex values support `+`, `-`, `*`, `/`, unary `-`, equality and `!=`. Z3 does not
+define ordering, exponentiation, or absolute value for them, so `>`, `**`, and `#abs`
+raise. The feature requires Z3 5.5 or newer.
 
 ## Real closed field numerals
 

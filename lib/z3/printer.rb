@@ -37,6 +37,13 @@ module Z3
     def format_ast(a)
       case a.ast_kind
       when :numeral
+        # Complex literals have AST kind numeral, but unlike Int and Real numerals
+        # Z3 does not let Z3_get_numeral_string inspect them. Simplifying their
+        # projections produces ordinary Real numerals, which the regular path below
+        # can print; without it each projection still contains this Complex literal.
+        if a.is_a?(ComplexExpr)
+          return PrintedExpr.new("Complex(#{format_ast(a.real.simplify)}, #{format_ast(a.imag.simplify)})")
+        end
         str = Z3::LowLevel.get_numeral_string(a)
         # Rationals print as `157/50`, and negatives carry a leading `-`.
         # Unlike plain integers those are not atomic, so they need parens as a subexpression.
@@ -79,6 +86,8 @@ module Z3
       "seq.in.re" => "matches?",
       "set.size" => "size",
       "set.subset" => "subset?",
+      "complex.real" => "real",
+      "complex.imag" => "imag",
     }
 
     # Same idea, but Z3 takes the prefix/suffix first and the string second, where
@@ -476,6 +485,13 @@ module Z3
         decl = a.func_decl
         name = decl.name
         args = a.arguments.map{|x| format_ast(x)}
+
+        # Complex literals are not numerals in Z3's AST, and Z3's internal
+        # `complex` spelling isn't Ruby. Keep it as the Ruby constructor that
+        # ComplexSort#from_const accepts.
+        if name == "complex.make" and a.sort.is_a?(ComplexSort) and args.size == 2
+          return PrintedExpr.new("Complex(#{args.join(", ")})")
+        end
 
         # A lone `seq.unit` where Ruby's Array takes a bare element prints as that element
         SEQ_ELEMENT_ARGS.fetch(name, []).each do |i|

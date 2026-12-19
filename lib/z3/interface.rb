@@ -10,6 +10,10 @@ module Z3
     RealSort.new.var(v)
   end
 
+  def Complex(v)
+    ComplexSort.new.var(v)
+  end
+
   def Bool(v)
     BoolSort.new.var(v)
   end

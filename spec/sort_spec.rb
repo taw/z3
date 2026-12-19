@@ -3,12 +3,15 @@ module Z3
     let(:bool_sort) { BoolSort.new }
     let(:int_sort)  { IntSort.new }
     let(:real_sort) { RealSort.new }
+    let(:complex_sort) { ComplexSort.new }
     let(:bv8_sort)  { BitvecSort.new(8) }
     let(:bv32_sort) { BitvecSort.new(32) }
 
     let(:sorts) { [bool_sort, int_sort, real_sort, bv8_sort, bv32_sort] }
 
     # Every sort the gem wraps, each of them the only one of its class here
+    let(:complex_sorts) { Z3.version_at_least?(5, 5) ? [complex_sort] : [] }
+
     let(:all_sorts) {
       sorts + [
         SetSort.new(IntSort.new),
@@ -22,7 +25,7 @@ module Z3
         SeqSort.new(IntSort.new),
         ReSort.new(StringSort.new),
         TypeVariableSort.new("T"),
-      ]
+      ] + complex_sorts
     }
 
     it "can't instantiate Sort abstract superclass" do
@@ -36,7 +39,7 @@ module Z3
         BoolExpr, IntExpr, RealExpr, BitvecExpr, SetExpr, ArrayExpr, FloatExpr,
         RoundingModeExpr, UninterpretedExpr, FiniteDomainExpr, CharExpr,
         StringExpr, SeqExpr, ReExpr, TypeVariableExpr,
-      ])
+      ] + (Z3.version_at_least?(5, 5) ? [ComplexExpr] : []))
     end
 
     it "#var and #new build Exprs of that class" do
@@ -99,6 +102,7 @@ module Z3
       expect(bool_sort.to_s).to eq("Bool")
       expect( int_sort.to_s).to eq("Int")
       expect(real_sort.to_s).to eq("Real")
+      expect(complex_sort.to_s).to eq("Complex") if Z3.version_at_least?(5, 5)
       expect( bv8_sort.to_s).to eq("Bitvec(8)")
       expect(bv32_sort.to_s).to eq("Bitvec(32)")
     end
@@ -107,6 +111,7 @@ module Z3
       expect(bool_sort.inspect).to eq("BoolSort")
       expect( int_sort.inspect).to eq("IntSort")
       expect(real_sort.inspect).to eq("RealSort")
+      expect(complex_sort.inspect).to eq("ComplexSort") if Z3.version_at_least?(5, 5)
       expect( bv8_sort.inspect).to eq("BitvecSort(8)")
       expect(bv32_sort.inspect).to eq("BitvecSort(32)")
     end
@@ -116,6 +121,7 @@ module Z3
         expect(bool_sort).to eq( BoolSort.new )
         expect( int_sort).to eq( IntSort.new )
         expect(real_sort).to eq( RealSort.new )
+        expect(complex_sort).to eq( ComplexSort.new ) if Z3.version_at_least?(5, 5)
         expect( bv8_sort).to eq( BitvecSort.new(8) )
         expect(bv32_sort).to eq( BitvecSort.new(32) )
       end

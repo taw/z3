@@ -4,6 +4,7 @@ module Z3
       expect(Z3.Bool("a")).to be_same_as(Z3::BoolSort.new.var("a"))
       expect(Z3.Int("b")).to be_same_as(Z3::IntSort.new.var("b"))
       expect(Z3.Real("c")).to be_same_as(Z3::RealSort.new.var("c"))
+      expect(Z3.Complex("c")).to be_same_as(Z3::ComplexSort.new.var("c")) if Z3.version_at_least?(5, 5)
       expect(Z3.Bitvec("d", 32)).to be_same_as(Z3::BitvecSort.new(32).var("d"))
       expect(Z3.String("e")).to be_same_as(Z3::StringSort.new.var("e"))
     end

@@ -178,6 +178,8 @@ module Z3
           IntSort.new
         when Float, Rational
           RealSort.new
+        when ::Complex
+          ComplexSort.new
         # Ruby has no character type, so Strings are Strings - `char_var == "a"` is a sort
         # mismatch, and `CharSort.new.from_const("a")` is the way to say that
         when String
@@ -220,8 +222,10 @@ module Z3
       def Gt(a, b)
         a, b = coerce_to_same_sort(a, b)
         case a
-        when ArithExpr
+        when IntExpr, RealExpr
           BoolSort.new.new(LowLevel.mk_gt(a, b))
+        when ComplexExpr
+          raise Z3::Exception, "Can't compare Complex values"
         when BitvecExpr
           raise Z3::Exception, "Use #signed_gt or #unsigned_gt for Bitvec, not >"
         else
@@ -232,8 +236,10 @@ module Z3
       def Ge(a, b)
         a, b = coerce_to_same_sort(a, b)
         case a
-        when ArithExpr
+        when IntExpr, RealExpr
           BoolSort.new.new(LowLevel.mk_ge(a, b))
+        when ComplexExpr
+          raise Z3::Exception, "Can't compare Complex values"
         when BitvecExpr
           raise Z3::Exception, "Use #signed_ge or #unsigned_ge for Bitvec, not >="
         else
@@ -244,8 +250,10 @@ module Z3
       def Lt(a, b)
         a, b = coerce_to_same_sort(a, b)
         case a
-        when ArithExpr
+        when IntExpr, RealExpr
           BoolSort.new.new(LowLevel.mk_lt(a, b))
+        when ComplexExpr
+          raise Z3::Exception, "Can't compare Complex values"
         when BitvecExpr
           raise Z3::Exception, "Use #signed_lt or #unsigned_lt for Bitvec, not <"
         else
@@ -256,8 +264,10 @@ module Z3
       def Le(a, b)
         a, b = coerce_to_same_sort(a, b)
         case a
-        when ArithExpr
+        when IntExpr, RealExpr
           BoolSort.new.new(LowLevel.mk_le(a, b))
+        when ComplexExpr
+          raise Z3::Exception, "Can't compare Complex values"
         when BitvecExpr
           raise Z3::Exception, "Use #signed_le or #unsigned_le for Bitvec, not <="
         else

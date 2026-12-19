@@ -63,7 +63,9 @@ module Z3
     class << self
       def coerce_to_same_arith_sort(*args)
         args = coerce_to_same_sort(*args)
-        raise Z3::Exception, "Int or Real value expected" unless args[0].is_a?(IntExpr) or args[0].is_a?(RealExpr)
+        unless args[0].is_a?(IntExpr) or args[0].is_a?(RealExpr) or args[0].is_a?(ComplexExpr)
+          raise Z3::Exception, "Int, Real, or Complex value expected"
+        end
         args
       end
 
@@ -75,6 +77,7 @@ module Z3
       def Power(a, b)
         # Wait, is this even legitimate that it's I**I and R**R?
         a, b = coerce_to_same_arith_sort(a, b)
+        raise Z3::Exception, "Can't exponentiate Complex values" if a.is_a?(ComplexExpr)
         a.sort.new(LowLevel.mk_power(a, b))
       end
     end
