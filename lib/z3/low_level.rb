@@ -80,6 +80,28 @@ module Z3
         [_numerator.read_pointer, _denominator.read_pointer]
       end
 
+      def rcf_interval(num)
+        _lower_is_inf = FFI::MemoryPointer.new(:bool)
+        _lower_is_open = FFI::MemoryPointer.new(:bool)
+        _lower = FFI::MemoryPointer.new(:pointer)
+        _upper_is_inf = FFI::MemoryPointer.new(:bool)
+        _upper_is_open = FFI::MemoryPointer.new(:bool)
+        _upper = FFI::MemoryPointer.new(:pointer)
+        found = Z3::VeryLowLevel.Z3_rcf_interval(
+          _ctx_pointer, num._rcf_num, _lower_is_inf, _lower_is_open, _lower,
+          _upper_is_inf, _upper_is_open, _upper,
+        )
+        return nil if found == 0
+        {
+          lower_is_inf: _lower_is_inf.read_int8 != 0,
+          lower_is_open: _lower_is_open.read_int8 != 0,
+          lower: _lower.read_pointer,
+          upper_is_inf: _upper_is_inf.read_int8 != 0,
+          upper_is_open: _upper_is_open.read_int8 != 0,
+          upper: _upper.read_pointer,
+        }
+      end
+
       # Takes a raw sort pointer, as Sort.from_pointer needs it before there's any Sort object
       def get_finite_domain_sort_size(_sort)
         size_ptr = FFI::MemoryPointer.new(:uint64)

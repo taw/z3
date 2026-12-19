@@ -133,6 +133,15 @@ module Z3
       expect { two.sign_conditions }.to raise_error(Z3::Exception, "RCF algebraic number required")
     end
 
+    it "#interval" do
+      interval = root_two.interval
+
+      expect(interval).to include(lower_open: false, upper_open: false)
+      expect(interval[:lower]).to be < root_two
+      expect(interval[:upper]).to be > root_two
+      expect { two.interval }.to raise_error(Z3::Exception, "RCF algebraic number required")
+    end
+
     it "#extension_index" do
       expect(RCF.E.extension_index).to eq(0)
       expect(RCF.PI.extension_index).to eq(1)

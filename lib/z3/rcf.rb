@@ -82,6 +82,18 @@ module Z3
       end
     end
 
+    def interval
+      raise Z3::Exception, "RCF algebraic number required" unless algebraic?
+      interval = Z3::LowLevel.rcf_interval(self)
+      return nil unless interval
+      {
+        lower: interval[:lower_is_inf] ? nil : RCF.new(interval[:lower]),
+        lower_open: interval[:lower_is_open],
+        upper: interval[:upper_is_inf] ? nil : RCF.new(interval[:upper]),
+        upper_open: interval[:upper_is_open],
+      }
+    end
+
     def extension_index
       index = Z3::LowLevel.rcf_extension_index(self)
       return nil if index == (1 << (FFI.type_size(:uint) * 8)) - 1

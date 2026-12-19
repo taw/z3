@@ -96,5 +96,6 @@ module Z3
     # Takes coefficient and output-root arrays; gen_api cannot express an in/out array pair.
     attach_function :Z3_rcf_mk_roots, [:ctx_pointer, :uint, :pointer, :pointer], :uint
     attach_function :Z3_rcf_get_numerator_denominator, [:ctx_pointer, :rcf_num_pointer, :pointer, :pointer], :void
+    attach_function :Z3_rcf_interval, [:ctx_pointer, :rcf_num_pointer, :pointer, :pointer, :pointer, :pointer, :pointer, :pointer], :int
   end
 end
