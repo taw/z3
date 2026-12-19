@@ -134,6 +134,10 @@ module Z3
       Z3::LowLevel.rcf_num_to_string(self, compact, html)
     end
 
+    def inspect
+      "RCF<#{to_s}>"
+    end
+
     def numerator_denominator
       Z3::LowLevel.rcf_get_numerator_denominator(self).map { |number| RCF.new(number) }
     end

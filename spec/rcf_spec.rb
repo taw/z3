@@ -71,6 +71,12 @@ module Z3
       expect(root_two.to_s).to_not eq(root_two.to_s(compact: false))
     end
 
+    it "#inspect" do
+      expect(RCF.coerce(Rational(1, 3)).inspect).to eq("RCF<1/3>")
+      expect(RCF.PI.inspect).to eq("RCF<pi>")
+      expect(root_two.inspect).to eq("RCF<#{root_two}>")
+    end
+
     it "unary -" do
       expect_rcf_to_equal(-two, -2)
       expect_rcf_to_equal(-RCF.coerce(0), 0)
